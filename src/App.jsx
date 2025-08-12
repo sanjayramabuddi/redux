@@ -1,24 +1,20 @@
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
-import { Counter } from './components/Counter'
+import "./App.css";
+import AddHabitForm from "./components/AddHabitForm";
+import { Counter } from "./components/Counter";
+import { Container, Typography } from "@mui/material";
 
 function App() {
-
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <Counter />
+      <Container maxWidth="md">
+        <Typography component="h1" variant="h2">
+          Habit Tracker
+        </Typography>
+        <AddHabitForm />
+      </Container>
+      {/* <Counter /> */}
     </>
-  )
+  );
 }
 
-export default App
+export default App;

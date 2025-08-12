@@ -9,17 +9,17 @@ import {
   MenuItem,
   Box,
 } from "@mui/material";
-import { addHabit } from "../store/habit-slice";
-import { AppDispatch } from "../store/store";
+import { addHabit } from "../store/slices/habit-slice";
 
 export default function AddHabitForm() {
   const [name, setName] = useState("");
   const [frequency, setFrequency] = useState("daily");
+
   const dispatch = useDispatch();
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (name.trim()) {
+    if(name.trim()) {
       dispatch(addHabit({ name, frequency }));
       setName("");
     }

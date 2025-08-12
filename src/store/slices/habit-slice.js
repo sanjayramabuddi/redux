@@ -1,19 +1,31 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-  value: [],
+  habits: [],
 };
 
-export const habitsSlice = createSlice({
+const habitsSlice = createSlice({
   name: "habits",
   initialState,
   reducers: {
-    addHabits: (state) => {},
-    removeHabits: (state) => {},
-    incrementByAmount: (state, action) => {},
+    addHabit: (state, action) => {
+      const newHabit = {
+        id: Date.now().toString(),
+        name: action.payload.name,
+        frequency: action.payload.frequency,
+        completedDates: [],
+        createdAt: new Date().toISOString(),
+      };
+      state.habits.push(newHabit);
+    },
+    removeHabit: (state, action) => {
+      state.habits = state.habits.filter(
+        (habit) => habit.id !== action.payload
+      );
+    },
   },
 });
 
-export const { addHabits, removeHabits } = habitsSlice.actions;
+export const { addHabit, removeHabit } = habitsSlice.actions;
 
 export default habitsSlice.reducer;
